@@ -122,12 +122,14 @@ zmk --help            # every command
 
 `zmk` bind-mounts the sibling `shared/` into the build container. An edit there reaches the next
 local build with no commit. CI has no such mount. It resolves zmk-shared through
-`config/west.yml`, from GitHub at `main`. A change spanning both repos therefore pushes zmk-shared
-first. Otherwise the board's CI run compiles against a `main` that lacks the change. A fork that
-changes shared behaviors points the `datapointchris` remote in `config/west.yml` at its own copy.
+`config/west.yml`, from GitHub at the full commit named in its `revision`. A push to zmk-shared
+therefore reaches no CI firmware until that pin moves. When a change spans both repos, push
+zmk-shared first. The board's commit then bumps `revision` to the new zmk-shared commit. When a fork
+changes shared behaviors, it points the `datapointchris` remote in `config/west.yml` at its own copy
+and pins its own commit.
 
-This config compiles zmk-shared's `main` against ZMK `v0.3`. A shared change that relies on
-anything newer than `v0.3` breaks this build.
+This config compiles zmk-shared against ZMK v0.3.0. A shared change that relies on anything newer
+than v0.3.0 breaks this build.
 
 Every push and pull request builds on GitHub Actions. Each run attaches one `firmware` artifact
 holding a `.uf2` per `build.yaml` entry. A fork with no Docker can flash from that.
@@ -150,9 +152,10 @@ its pins, WS2812 underglow, a MAX17048 battery gauge, and the SPI bus a nice!vie
 left half is the central. ZMK reads `config/boards/` as a board root, so CI and the local build both
 find the board with no flag.
 
-`config/west.yml` pins upstream ZMK at `v0.3`. `.github/workflows/build.yml` calls ZMK's workflow at
-the same tag, so the two move together. The pin is there because `main` fails to build this config.
-The board definition follows the layout of Zephyr 3.5, which `v0.3` builds on. ZMK's `main` builds
+`config/west.yml` pins upstream ZMK at the commit that release v0.3.0 names.
+`.github/workflows/build.yml` calls ZMK's workflow at the `v0.3` tag. A move to another ZMK release
+changes both files in one commit. The config stays on v0.3.0 because ZMK's `main` fails to build it.
+The board definition follows the layout of Zephyr 3.5, which v0.3.0 builds on. ZMK's `main` builds
 on Zephyr 4.1.
 
 The left half's defconfig turns on ZMK Studio. `build.yaml` also passes `-DCONFIG_ZMK_STUDIO=y` to

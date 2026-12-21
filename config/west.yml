@@ -7,10 +7,12 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: v0.3
+      # The commit that release v0.3.0 names. ZMK moves its `v0.3` tag to each patch release.
+      revision: edf5c0814fd3ea202e43aad2d68fd32e882a518c # v0.3.0
       import: app/west.yml
     - name: zmk-shared
       remote: datapointchris
-      revision: main
+      # A commit on zmk-shared's main, which cuts no release tags. Only a bump here moves it.
+      revision: e7be8569246a181d1fefca7b4ff2e93abe06d21f
   self:
     path: config
