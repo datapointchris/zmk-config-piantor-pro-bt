@@ -79,8 +79,9 @@ pressing the other reboots the half pressed second.
 
 The combos fire on BASE and COLEMAK alike. They are bound to positions, so they stay on the same
 physical keys under either layout. Adjacent home-row pairs type brackets: S+D `[`, D+F `(`, S+F
-`{`, then J+K `)`, K+L `]`, J+L `}`. A+S types `_`, L+; types `-`, and Q+W types `~`. Each combo
-needs 150 ms of idle before it, so a pair pressed mid-word types both letters.
+`{`, then J+K `)`, K+L `]`, J+L `}`. A+S types `_`, L+; types `-`, and Q+W types `~`. Each of
+these symbol combos needs 150 ms of idle before it, so a pair pressed mid-word types both letters.
+The Colemak toggle on both inner thumbs needs 300 ms of idle.
 
 Keys are numbered row by row across both halves: 0 to 35 for the three letter rows, 36 to 41 for
 the thumbs. `KEYS_L`, `KEYS_R`, `THUMBS_L` and `THUMBS_R` at the top of the keymap list them per
