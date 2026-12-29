@@ -1,8 +1,4 @@
 parse_config:
-  # Custom behaviors and their display forms
-  # keymap-drawer will automatically parse custom behaviors if they are properly defined
-  # in your .dtsi files, but we can provide hints about special ones
-
   # Sticky label for one-shot/sticky keys
   sticky_label: "⏱"
 
@@ -11,7 +7,7 @@ parse_config:
     t: "▽"
     type: trans
 
-  # Simple mappings for tap-dance behaviors
+  # Legends for raw bindings that keymap-drawer would otherwise print as written
   raw_binding_map:
     # Shorthand aliases for common keys
     "▽": {t: "▽", type: trans}  # Transparent key shorthand
@@ -23,25 +19,26 @@ parse_config:
 draw_config:
   # One layer per row: two columns halve the key size.
   n_columns: 1
-  # Optional: Customize appearance
+  # Key and combo sizes, and the gap between the two halves
   key_w: 100
   key_h: 100
   split_gap: 30
   combo_w: 60
   combo_h: 36
 
-  # Font sizes
+  # Padding: inner sits inside each key, outer around each layer, and small_pad
+  # insets the hold and shifted legends from the key's edge
   inner_pad_w: 2
   inner_pad_h: 2
   outer_pad_w: 20
   outer_pad_h: 20
+  small_pad: 12
 
   # Legend sizes
   glyph_tap_size: 15
   glyph_hold_size: 14
   glyph_shifted_size: 14
   shrink_wide_legends: 0
-  small_pad: 12
 
   # keymap-drawer's own dark palette, rather than overriding rect.key by hand.
   # Darkening the key alone leaves black legends — svg.keymap sets
